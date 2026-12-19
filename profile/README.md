@@ -24,7 +24,7 @@ Work from the lab is being audited and published in stages.
 | Project | Status | What it is |
 | --- | --- | --- |
 | [**`preme-oracle`**](https://github.com/PASDSALT/preme-oracle) | Published | An independent test specification and Elixir validator for a two-player *Magic: The Gathering* rules engine: 15,800 gameplay scenarios and 23 deck-building checks in YAML, usable against PREME or any other engine. |
-| **PREME** | Preparing for release | *Pat's Really Excellent Magic Engine*—the two-player Elixir rules engine built against `preme-oracle`. |
+| [**`preme`**](https://github.com/PASDSALT/preme) | Published | *Pat's Really Excellent Magic Engine*—a pure functional Elixir rules engine with a declarative YAML ability grammar (zero hardcoded cards), built against `preme-oracle` (all 517 *Foundations* cards and 41.09% of *Vintage* cards compile today). |
 | [**PREME TV**](https://preme.dev) | Live (source preparing for release) | A view-only Phoenix LiveView replay broadcast at [preme.dev](https://preme.dev) where AI decision models play classic Magic matchups on PREME with open hands, decision probabilities, inspectable prompts, and booth commentary. |
 | **Lab reports & data** | Planned | Write-ups of the experiments along with scrubbed agent session logs and timelines—"the receipts" behind the findings. |
 
