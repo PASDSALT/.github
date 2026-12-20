@@ -19,15 +19,38 @@ Around that engine, the lab tests what setups actually help agents converge on c
 
 ## What's here
 
-Work from the lab is being audited and published in stages.
+Work from the lab is audited and published in stages across two main ecosystems: **PREME** (the *Magic: The Gathering* rules engine, decision harness, and Elixir ML bots) and **Pea** (the modular Elixir LLM agent harness used to run and study local coding agents).
+
+### PREME (*Magic: The Gathering*)
 
 | Project | Status | What it is |
 | --- | --- | --- |
 | [**`preme-oracle`**](https://github.com/PASDSALT/preme-oracle) | Published | An independent test specification and Elixir validator for a two-player *Magic: The Gathering* rules engine: 15,800 gameplay scenarios and 23 deck-building checks in YAML, usable against PREME or any other engine. |
 | [**`preme`**](https://github.com/PASDSALT/preme) | Published | *Pat's Really Excellent Magic Engine*—a pure functional Elixir rules engine with a declarative YAML ability grammar (zero hardcoded cards), built against `preme-oracle` (all 517 *Foundations* cards and 41.09% of *Vintage* cards compile today). |
-| [**`preme-agents`**](https://github.com/PASDSALT/preme-agents) | Published | Headless game runner and decision-model harness for PREME: pits local heuristics and hosted decision models (TypeSafe Jev, Google Gemini Decisions) against each other and records inspectable replays for PREME TV. |
-| [**PREME TV**](https://preme.dev) | Live (source preparing for release) | A view-only Phoenix LiveView replay broadcast at [preme.dev](https://preme.dev) where AI decision models play classic Magic matchups on PREME with open hands, decision probabilities, inspectable prompts, and booth commentary. |
-| **Lab reports & data** | Planned | Write-ups of the experiments along with scrubbed agent session logs and timelines—"the receipts" behind the findings. |
+| [**`preme-agents`**](https://github.com/PASDSALT/preme-agents) | Published | Headless game runner and decision-model harness for PREME: pits local heuristics, custom local ML/search scorers, and hosted decision models (TypeSafe Jev, Google Gemini Decisions) against each other and records inspectable replays for PREME TV. |
+| [**`preme-ml`**](https://github.com/PASDSALT/preme-ml) | Published | Local, CPU-only Elixir machine learning bots (Nx, EXLA, Scholar, Axon, Polaris, Bumblebee) trained from recorded replays across a four-rung ladder—from a 3.7 KB linear model to a text-aware neural bot with tactical lookahead on PREME—running at `$0` per game. |
+| [**PREME TV**](https://preme.dev) | Live | A view-only Phoenix LiveView replay broadcast at [preme.dev](https://preme.dev) where AI decision models play classic Magic matchups on PREME with open hands, decision probabilities, inspectable prompts, and booth commentary. |
+
+### Pea (*Pat's Elixir Agent*)
+
+**Pea** is a general-purpose, local-first LLM agent harness in Elixir built around a pure functional core, a `:gen_statem` OTP runtime, append-only session logs, and pluggable behaviours. Inside PASDSALT it powers local coding-agent runs and harness experiments, and stands on its own as an embeddable Elixir library with modular companions.
+
+| Project | Status | What it is |
+| --- | --- | --- |
+| [**`pea`**](https://github.com/PASDSALT/pea) | Published (`v0.1.0`) | Core Elixir agent harness: pure `Pea.Core` state machine, `:gen_statem` OTP runtime, append-only session logs, local `llama-server` provider, built-in file/shell/task/subagent tools, compaction, and conformance suites. |
+| [**`pea_skills`**](https://github.com/PASDSALT/pea_skills) | Published (`v0.1.0`) | [Agent Skills](https://agentskills.io/specification) loader and tool for Pea: discovers `SKILL.md` directories, indexes summaries for the model, and loads full instructions on demand. |
+| [**`pea_storage_ecto`**](https://github.com/PASDSALT/pea_storage_ecto) | Published (`v0.1.0`) | Ecto SQL storage adapter for Pea session logs, supporting PostgreSQL and SQLite through your application's supervised `Ecto.Repo`. |
+| [**`pea_env_bubblewrap`**](https://github.com/PASDSALT/pea_env_bubblewrap) | Published (`v0.1.0`) | Linux sandbox environment driver for Pea using `bubblewrap` (`bwrap`) and `nsenter` for lightweight, session-scoped namespace isolation with networking off by default. |
+| [**`pea_env_podman`**](https://github.com/PASDSALT/pea_env_podman) | Published (`v0.1.0`) | Linux rootless container environment driver for Pea running one Podman pod per session, with custom workspace images, in-container file operations, and Kubernetes Pod YAML sidecars. |
+| [**`pea_codemode_quickjs`**](https://github.com/PASDSALT/pea_codemode_quickjs) | Published (`v0.1.0`) | WebAssembly-isolated QuickJS-NG (`v0.17.0`) codemode JavaScript runtime for Pea running on a Rust Wasmtime host. |
+| [**`pea_codemode_deno`**](https://github.com/PASDSALT/pea_codemode_deno) | Published (`v0.1.0`) | Deno-backed codemode JavaScript runtime for Pea running scripts inside a permissionless Web Worker with no native build step. |
+| [**`pea_codemode_v8`**](https://github.com/PASDSALT/pea_codemode_v8) | Published (`v0.1.0`) | Embedded V8 codemode JavaScript runtime for Pea running bare V8 isolates directly via a compiled Rust host. |
+| [**`pea_mcp`**](https://github.com/PASDSALT/pea_mcp) | Published (`v0.1.0`) | Model Context Protocol (MCP `2026-07-28`) client for Pea, exposing tools from remote Streamable HTTP or supervised local stdio servers as `Pea.Tool`s. |
+| **Hosted provider adapters** | Planned | Companion model-provider packages for hosted LLM APIs alongside Pea's built-in local `llama-server` provider. |
+
+### Lab reports & data
+
+**Planned:** Write-ups of the lab's experiments along with scrubbed agent session logs and timelines—"the receipts" behind the findings.
 
 ## Contact
 
@@ -35,4 +58,4 @@ Feedback and questions: `heypat [at] fastmail.com`
 
 ## Unofficial notice
 
-Projects in this organization are unofficial and are not sponsored, approved, or endorsed by Wizards of the Coast. *Magic: The Gathering* and associated materials belong to Wizards of the Coast LLC. Repositories here contain original code, specifications, and documentation, and do not redistribute Wizards of the Coast's rulebook or Scryfall's card data.
+The PREME projects in this organization (`preme`, `preme-oracle`, `preme-agents`, `preme-ml`, and PREME TV) are unofficial and are not sponsored, approved, or endorsed by Wizards of the Coast or Scryfall. *Magic: The Gathering* and associated materials belong to Wizards of the Coast LLC. Repositories here contain original code, specifications, and documentation, and do not redistribute Wizards of the Coast's rulebook or Scryfall's card data.
