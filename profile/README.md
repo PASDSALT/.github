@@ -48,7 +48,8 @@ Work from the lab is audited and published in stages across two main ecosystems:
 | [**`pea_mcp`**](https://github.com/PASDSALT/pea_mcp) | Published | Model Context Protocol (MCP `2026-07-28`) client for Pea, exposing tools from remote Streamable HTTP or supervised local stdio servers as `Pea.Tool`s. |
 | [**`pea_api_ds4`**](https://github.com/PASDSALT/pea_api_ds4) | Published | Model provider adapter for Pea targeting a local or self-hosted [ds4](https://github.com/antirez/ds4) inference server (`ds4-server`) over `/v1/messages`, with context-overflow detection and optional proxy bearer auth. |
 | [**`pea_api_openai`**](https://github.com/PASDSALT/pea_api_openai) | Published | OpenAI `/v1/responses` provider adapter for Pea supporting API keys and ChatGPT sign-in (OAuth with automatic token refresh), tool calls, and encrypted reasoning replay. |
-| **Other hosted provider adapters** | Planned | Companion model-provider packages for additional hosted LLM APIs (Anthropic, Amazon Bedrock, OpenRouter) alongside `pea_api_openai` and Pea's built-in `Pea.API.LocalMessages` provider. |
+| [**`pea_api_gemini`**](https://github.com/PASDSALT/pea_api_gemini) | Published | Google Gemini `streamGenerateContent` provider adapter for Pea supporting API-key auth, thinking and `thoughtSignature` replay, parallel tool calls, and multimodal content. |
+| **Other hosted provider adapters** | Planned | Companion model-provider packages for additional hosted LLM APIs (Anthropic, Amazon Bedrock, OpenRouter) alongside `pea_api_openai`, `pea_api_gemini`, and Pea's built-in `Pea.API.LocalMessages` provider. |
 
 ### Lab reports & data
 
