@@ -37,16 +37,17 @@ Work from the lab is audited and published in stages across two main ecosystems:
 
 | Project | Status | What it is |
 | --- | --- | --- |
-| [**`pea`**](https://github.com/PASDSALT/pea) | Published (`v0.1.0`) | Core Elixir agent harness: pure `Pea.Core` state machine, `:gen_statem` OTP runtime, append-only session logs, local `llama-server` provider, built-in file/shell/task/subagent tools, compaction, and conformance suites. |
-| [**`pea_skills`**](https://github.com/PASDSALT/pea_skills) | Published (`v0.1.0`) | [Agent Skills](https://agentskills.io/specification) loader and tool for Pea: discovers `SKILL.md` directories, indexes summaries for the model, and loads full instructions on demand. |
-| [**`pea_storage_ecto`**](https://github.com/PASDSALT/pea_storage_ecto) | Published (`v0.1.0`) | Ecto SQL storage adapter for Pea session logs, supporting PostgreSQL and SQLite through your application's supervised `Ecto.Repo`. |
-| [**`pea_env_bubblewrap`**](https://github.com/PASDSALT/pea_env_bubblewrap) | Published (`v0.1.0`) | Linux sandbox environment driver for Pea using `bubblewrap` (`bwrap`) and `nsenter` for lightweight, session-scoped namespace isolation with networking off by default. |
-| [**`pea_env_podman`**](https://github.com/PASDSALT/pea_env_podman) | Published (`v0.1.0`) | Linux rootless container environment driver for Pea running one Podman pod per session, with custom workspace images, in-container file operations, and Kubernetes Pod YAML sidecars. |
-| [**`pea_codemode_quickjs`**](https://github.com/PASDSALT/pea_codemode_quickjs) | Published (`v0.1.0`) | WebAssembly-isolated QuickJS-NG (`v0.17.0`) codemode JavaScript runtime for Pea running on a Rust Wasmtime host. |
-| [**`pea_codemode_deno`**](https://github.com/PASDSALT/pea_codemode_deno) | Published (`v0.1.0`) | Deno-backed codemode JavaScript runtime for Pea running scripts inside a permissionless Web Worker with no native build step. |
-| [**`pea_codemode_v8`**](https://github.com/PASDSALT/pea_codemode_v8) | Published (`v0.1.0`) | Embedded V8 codemode JavaScript runtime for Pea running bare V8 isolates directly via a compiled Rust host. |
-| [**`pea_mcp`**](https://github.com/PASDSALT/pea_mcp) | Published (`v0.1.0`) | Model Context Protocol (MCP `2026-07-28`) client for Pea, exposing tools from remote Streamable HTTP or supervised local stdio servers as `Pea.Tool`s. |
-| **Hosted provider adapters** | Planned | Companion model-provider packages for hosted LLM APIs alongside Pea's built-in local `llama-server` provider. |
+| [**`pea`**](https://github.com/PASDSALT/pea) | Published | Core Elixir agent harness: pure `Pea.Core` state machine, `:gen_statem` OTP runtime, append-only session logs, local `Pea.API.LocalMessages` provider (Splash / `llama-server`), built-in file/shell/task/subagent tools, compaction, and conformance suites. |
+| [**`pea_skills`**](https://github.com/PASDSALT/pea_skills) | Published | [Agent Skills](https://agentskills.io/specification) loader and tool for Pea: discovers `SKILL.md` directories, indexes summaries for the model, and loads full instructions on demand. |
+| [**`pea_storage_ecto`**](https://github.com/PASDSALT/pea_storage_ecto) | Published | Ecto SQL storage adapter for Pea session logs, supporting PostgreSQL and SQLite through your application's supervised `Ecto.Repo`. |
+| [**`pea_env_bubblewrap`**](https://github.com/PASDSALT/pea_env_bubblewrap) | Published | Linux sandbox environment driver for Pea using `bubblewrap` (`bwrap`) and `nsenter` for lightweight, session-scoped namespace isolation with networking off by default. |
+| [**`pea_env_podman`**](https://github.com/PASDSALT/pea_env_podman) | Published | Linux rootless container environment driver for Pea running one Podman pod per session, with custom workspace images, in-container file operations, and Kubernetes Pod YAML sidecars. |
+| [**`pea_codemode_quickjs`**](https://github.com/PASDSALT/pea_codemode_quickjs) | Published | WebAssembly-isolated QuickJS-NG (`v0.17.0`) codemode JavaScript runtime for Pea running on a Rust Wasmtime host. |
+| [**`pea_codemode_deno`**](https://github.com/PASDSALT/pea_codemode_deno) | Published | Deno-backed codemode JavaScript runtime for Pea running scripts inside a permissionless Web Worker with no native build step. |
+| [**`pea_codemode_v8`**](https://github.com/PASDSALT/pea_codemode_v8) | Published | Embedded V8 codemode JavaScript runtime for Pea running bare V8 isolates directly via a compiled Rust host. |
+| [**`pea_mcp`**](https://github.com/PASDSALT/pea_mcp) | Published | Model Context Protocol (MCP `2026-07-28`) client for Pea, exposing tools from remote Streamable HTTP or supervised local stdio servers as `Pea.Tool`s. |
+| [**`pea_api_ds4`**](https://github.com/PASDSALT/pea_api_ds4) | Published | Model provider adapter for Pea targeting a local or self-hosted [ds4](https://github.com/antirez/ds4) inference server (`ds4-server`) over `/v1/messages`, with context-overflow detection and optional proxy bearer auth. |
+| **Hosted provider adapters** | Planned | Companion model-provider packages for hosted LLM APIs alongside Pea's built-in `Pea.API.LocalMessages` provider. |
 
 ### Lab reports & data
 
