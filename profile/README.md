@@ -23,33 +23,32 @@ Work from the lab is audited and published in stages across two main ecosystems:
 
 ### PREME (*Magic: The Gathering*)
 
-| Project | Status | What it is |
-| --- | --- | --- |
-| [**`preme-oracle`**](https://github.com/PASDSALT/preme-oracle) | Published | An independent test specification and Elixir validator for a two-player *Magic: The Gathering* rules engine: 15,800 gameplay scenarios and 23 deck-building checks in YAML, usable against PREME or any other engine. |
-| [**`preme`**](https://github.com/PASDSALT/preme) | Published | *Pat's Really Excellent Magic Engine*—a pure functional Elixir rules engine with a declarative YAML ability grammar (zero hardcoded cards), built against `preme-oracle` (all 517 *Foundations* cards and 41.09% of *Vintage* cards compile today). |
-| [**`preme-agents`**](https://github.com/PASDSALT/preme-agents) | Published | Headless game runner and decision-model harness for PREME: pits local heuristics, custom local ML/search scorers, and hosted decision models (TypeSafe Jev, Google Gemini Decisions) against each other and records inspectable replays for PREME TV. |
-| [**`preme-ml`**](https://github.com/PASDSALT/preme-ml) | Published | Local, CPU-only Elixir machine learning bots (Nx, EXLA, Scholar, Axon, Polaris, Bumblebee) trained from recorded replays across a four-rung ladder—from a 3.7 KB linear model to a text-aware neural bot with tactical lookahead on PREME—running at `$0` per game. |
-| [**PREME TV**](https://preme.dev) | Live | A view-only Phoenix LiveView replay broadcast at [preme.dev](https://preme.dev) where AI decision models play classic Magic matchups on PREME with open hands, decision probabilities, inspectable prompts, and booth commentary. |
+| Project | What it is |
+| --- | --- |
+| [**`preme-oracle`**](https://github.com/PASDSALT/preme-oracle) | An independent test specification and Elixir validator for a two-player *Magic: The Gathering* rules engine: 15,800 gameplay scenarios and 23 deck-building checks in YAML, usable against PREME or any other engine. |
+| [**`preme`**](https://github.com/PASDSALT/preme) | *Pat's Really Excellent Magic Engine*—a pure functional Elixir rules engine with a declarative YAML ability grammar (zero hardcoded cards), built against `preme-oracle` (all 517 *Foundations* cards and 41.09% of *Vintage* cards compile today). |
+| [**`preme-agents`**](https://github.com/PASDSALT/preme-agents) | Headless game runner and decision-model harness for PREME: pits local heuristics, custom local ML/search scorers, and hosted decision models (TypeSafe Jev, Google Gemini Decisions) against each other and records inspectable replays for PREME TV. |
+| [**`preme-ml`**](https://github.com/PASDSALT/preme-ml) | Local, CPU-only Elixir machine learning bots (Nx, EXLA, Scholar, Axon, Polaris, Bumblebee) trained from recorded replays across a four-rung ladder—from a 3.7 KB linear model to a text-aware neural bot with tactical lookahead on PREME—running at `$0` per game. |
+| [**PREME TV**](https://preme.dev) | A view-only Phoenix LiveView replay broadcast at [preme.dev](https://preme.dev) where AI decision models play classic Magic matchups on PREME with open hands, decision probabilities, inspectable prompts, and booth commentary. |
 
 ### Pea (*Pat's Elixir Agent*)
 
 **Pea** is a general-purpose, local-first LLM agent harness in Elixir built around a pure functional core, a `:gen_statem` OTP runtime, append-only session logs, and pluggable behaviours. Inside PASDSALT it powers local coding-agent runs and harness experiments, and stands on its own as an embeddable Elixir library with modular companions.
 
-| Project | Status | What it is |
-| --- | --- | --- |
-| [**`pea`**](https://github.com/PASDSALT/pea) | Published | Core Elixir agent harness: pure `Pea.Core` state machine, `:gen_statem` OTP runtime, append-only session logs, local `Pea.API.LocalMessages` provider (Splash / `llama-server`), built-in file/shell/task/subagent tools, compaction, and conformance suites. |
-| [**`pea_skills`**](https://github.com/PASDSALT/pea_skills) | Published | [Agent Skills](https://agentskills.io/specification) loader and tool for Pea: discovers `SKILL.md` directories, indexes summaries for the model, and loads full instructions on demand. |
-| [**`pea_storage_ecto`**](https://github.com/PASDSALT/pea_storage_ecto) | Published | Ecto SQL storage adapter for Pea session logs, supporting PostgreSQL and SQLite through your application's supervised `Ecto.Repo`. |
-| [**`pea_env_bubblewrap`**](https://github.com/PASDSALT/pea_env_bubblewrap) | Published | Linux sandbox environment driver for Pea using `bubblewrap` (`bwrap`) and `nsenter` for lightweight, session-scoped namespace isolation with networking off by default. |
-| [**`pea_env_podman`**](https://github.com/PASDSALT/pea_env_podman) | Published | Linux rootless container environment driver for Pea running one Podman pod per session, with custom workspace images, in-container file operations, and Kubernetes Pod YAML sidecars. |
-| [**`pea_codemode_quickjs`**](https://github.com/PASDSALT/pea_codemode_quickjs) | Published | WebAssembly-isolated QuickJS-NG (`v0.17.0`) codemode JavaScript runtime for Pea running on a Rust Wasmtime host. |
-| [**`pea_codemode_deno`**](https://github.com/PASDSALT/pea_codemode_deno) | Published | Deno-backed codemode JavaScript runtime for Pea running scripts inside a permissionless Web Worker with no native build step. |
-| [**`pea_codemode_v8`**](https://github.com/PASDSALT/pea_codemode_v8) | Published | Embedded V8 codemode JavaScript runtime for Pea running bare V8 isolates directly via a compiled Rust host. |
-| [**`pea_mcp`**](https://github.com/PASDSALT/pea_mcp) | Published | Model Context Protocol (MCP `2026-07-28`) client for Pea, exposing tools from remote Streamable HTTP or supervised local stdio servers as `Pea.Tool`s. |
-| [**`pea_api_ds4`**](https://github.com/PASDSALT/pea_api_ds4) | Published | Model provider adapter for Pea targeting a local or self-hosted [ds4](https://github.com/antirez/ds4) inference server (`ds4-server`) over `/v1/messages`, with context-overflow detection and optional proxy bearer auth. |
-| [**`pea_api_openai`**](https://github.com/PASDSALT/pea_api_openai) | Published | OpenAI `/v1/responses` provider adapter for Pea supporting API keys and ChatGPT sign-in (OAuth with automatic token refresh), tool calls, and encrypted reasoning replay. |
-| [**`pea_api_gemini`**](https://github.com/PASDSALT/pea_api_gemini) | Published | Google Gemini `streamGenerateContent` provider adapter for Pea supporting API-key auth, thinking and `thoughtSignature` replay, parallel tool calls, and multimodal content. |
-| **Other hosted provider adapters** | Planned | Companion model-provider packages for additional hosted LLM APIs (Anthropic, Amazon Bedrock, OpenRouter) alongside `pea_api_openai`, `pea_api_gemini`, and Pea's built-in `Pea.API.LocalMessages` provider. |
+| Project | What it is |
+| --- | --- |
+| [**`pea`**](https://github.com/PASDSALT/pea) | Core Elixir agent harness: pure `Pea.Core` state machine, `:gen_statem` OTP runtime, append-only session logs, local `Pea.API.LocalMessages` provider (Splash / `llama-server`), built-in file/shell/task/subagent tools, compaction, and conformance suites. |
+| [**`pea_skills`**](https://github.com/PASDSALT/pea_skills) | [Agent Skills](https://agentskills.io/specification) loader and tool for Pea: discovers `SKILL.md` directories, indexes summaries for the model, and loads full instructions on demand. |
+| [**`pea_storage_ecto`**](https://github.com/PASDSALT/pea_storage_ecto) | Ecto SQL storage adapter for Pea session logs, supporting PostgreSQL and SQLite through your application's supervised `Ecto.Repo`. |
+| [**`pea_env_bubblewrap`**](https://github.com/PASDSALT/pea_env_bubblewrap) | Linux sandbox environment driver for Pea using `bubblewrap` (`bwrap`) and `nsenter` for lightweight, session-scoped namespace isolation with networking off by default. |
+| [**`pea_env_podman`**](https://github.com/PASDSALT/pea_env_podman) | Linux rootless container environment driver for Pea running one Podman pod per session, with custom workspace images, in-container file operations, and Kubernetes Pod YAML sidecars. |
+| [**`pea_codemode_quickjs`**](https://github.com/PASDSALT/pea_codemode_quickjs) | WebAssembly-isolated QuickJS-NG (`v0.17.0`) codemode JavaScript runtime for Pea running on a Rust Wasmtime host. |
+| [**`pea_codemode_deno`**](https://github.com/PASDSALT/pea_codemode_deno) | Deno-backed codemode JavaScript runtime for Pea running scripts inside a permissionless Web Worker with no native build step. |
+| [**`pea_codemode_v8`**](https://github.com/PASDSALT/pea_codemode_v8) | Embedded V8 codemode JavaScript runtime for Pea running bare V8 isolates directly via a compiled Rust host. |
+| [**`pea_mcp`**](https://github.com/PASDSALT/pea_mcp) | Model Context Protocol (MCP `2026-07-28`) client for Pea, exposing tools from remote Streamable HTTP or supervised local stdio servers as `Pea.Tool`s. |
+| [**`pea_api_ds4`**](https://github.com/PASDSALT/pea_api_ds4) | Model provider adapter for Pea targeting a local or self-hosted [ds4](https://github.com/antirez/ds4) inference server (`ds4-server`) over `/v1/messages`, with context-overflow detection and optional proxy bearer auth. |
+| [**`pea_api_openai`**](https://github.com/PASDSALT/pea_api_openai) | OpenAI `/v1/responses` provider adapter for Pea supporting API keys and ChatGPT sign-in (OAuth with automatic token refresh), tool calls, and encrypted reasoning replay. |
+| [**`pea_api_gemini`**](https://github.com/PASDSALT/pea_api_gemini) | Google Gemini `streamGenerateContent` provider adapter for Pea supporting API-key auth, thinking and `thoughtSignature` replay, parallel tool calls, and multimodal content. |
 
 ### Lab reports & data
 
